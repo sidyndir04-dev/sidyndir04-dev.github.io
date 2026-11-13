@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Expériences professionnelles de Sidy Ndir : Action contre la Faim, Dorystel, MacPièces, XEFI.">
+<title>Expériences · Sidy Ndir</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="mono host" href="index.html">sidy.ndir · paris</a><nav aria-label="Pages"><a href="index.html">Accueil</a><a href="competences.html">Compétences</a><a href="experiences.html" aria-current="page">Expériences</a><a href="projets.html">Projets</a><a href="parcours.html">Parcours</a><a href="contact.html">Contact</a></nav></header>
+<div class="page-head"><h1>Expériences</h1><p class="lede">Quatre postes depuis 2021. J'ai commencé par la réparation et le dépannage, puis je suis passé à l'administration d'un parc et des comptes utilisateurs en alternance.</p></div><section><h2>Postes</h2><div class="body jobs"><article class="job"><p class="mono when"><span>sept. 2025 → nov. 2026</span> <span>15 mois</span></p><div><h3>Assistant d'administration du parc informatique</h3><p class="org">Action contre la Faim · alternance au service Infrastructure de la DSI</p><ul class="tasks"><li>Installation et configuration des nouveaux postes, déployés avec OSDCloud, et migration vers Windows 11.</li><li>Création et gestion des comptes, des groupes et des unités d'organisation dans Active Directory, Entra ID et Microsoft 365 (Exchange, Teams).</li><li>Support technique aux utilisateurs du siège : tickets dans GLPI, prise en main à distance avec AnyDesk.</li><li>Coordination avec les équipes informatiques des missions sur le terrain.</li><li>Maintenance et réparation matérielle et logicielle des ordinateurs, imprimantes, photocopieurs et scanners.</li><li>Suivi du parc : gestion du stock et des prêts, mise à jour de la base des équipements.</li><li>Documentation des procédures dans Confluence.</li></ul><ul class="chips"><li>Active Directory</li><li>Entra ID</li><li>Microsoft 365</li><li>Exchange</li><li>GLPI</li><li>OSDCloud</li><li>AnyDesk</li><li>Confluence</li><li>Bitwarden</li><li>Windows 11</li></ul></div></article><article class="job"><p class="mono when"><span>janv. 2024 → mars 2024</span> <span>3 mois</span></p><div><h3>Technicien informatique</h3><p class="org">Dorystel</p><ul class="tasks"><li>Interventions chez les clients.</li><li>Installation de logiciels et mises à jour.</li><li>Dépannage d'ordinateurs et de réseau.</li><li>Assistance technique et tests de fonctionnalité.</li></ul><p class="result">Clients satisfaits grâce à un service efficace.</p><ul class="chips"><li>Intervention sur site</li><li>Dépannage réseau</li><li>Installation logicielle</li></ul></div></article><article class="job"><p class="mono when"><span>nov. 2021 → janv. 2022</span> <span>3 mois</span></p><div><h3>Technicien de maintenance</h3><p class="org">MacPièces</p><ul class="tasks"><li>Accueil des clients.</li><li>Diagnostic des pannes et remplacement de composants.</li><li>Maintenance préventive.</li><li>Installation et configuration des appareils.</li></ul><p class="result">Réparations effectuées avec succès, sans incident.</p><ul class="chips"><li>Diagnostic</li><li>Réparation</li><li>Maintenance préventive</li><li>Relation client</li></ul></div></article><article class="job"><p class="mono when"><span>mars 2021 → mai 2021</span> <span>3 mois</span></p><div><h3>Technicien de maintenance</h3><p class="org">XEFI</p><ul class="tasks"><li>Diagnostic et dépannage matériel et logiciel.</li><li>Installation de logiciels et de périphériques.</li><li>Réparations matérielles : écran, carte mère, disque dur.</li><li>Réinstallation et optimisation de systèmes Windows, macOS et Linux.</li></ul><p class="result">Taux de satisfaction client de 100 %.</p><ul class="chips"><li>Windows</li><li>macOS</li><li>Linux</li><li>Réparation matérielle</li></ul></div></article></div></section>
+
+<section>
+  <h2>Étude de cas</h2>
+  <div class="body">
+    <article class="project-main">
+      <h3>Rétablir l'accès VPN d'un collaborateur en mission</h3>
+      <p class="mono ctx">Action contre la Faim · sujet de mon mémoire de Bachelor</p>
+      <p class="desc">Un collaborateur en mission au Congo ne parvenait plus à se connecter au VPN après une longue période sans connexion. Sans accès aux ressources du siège, il ne pouvait pas transmettre un document attendu par un bailleur.</p>
+      <p class="quote">Comment la maîtrise des procédures de résolution d'incidents d'authentification à distance garantit-elle la continuité d'accès au système d'information ?</p>
+
+      <h4>Démarche, selon la méthode ITIL</h4>
+      <ol class="steps"><li class="step"><span class="mono n">1</span><div><b>Enregistrement du ticket.</b> Utilisateur, symptôme, heure et impact métier.</div></li><li class="step"><span class="mono n">2</span><div><b>Qualification.</b> Priorité fixée selon l'impact et l'urgence.</div></li><li class="step"><span class="mono n">3</span><div><b>Diagnostic initial.</b> Questions à l'utilisateur et vérifications techniques.</div></li><li class="step"><span class="mono n">4</span><div><b>Résolution.</b> D'abord la piste la plus simple, le mot de passe dans l'Active Directory. Puis le client VPN : contrôle de la version, désinstallation et réinstallation. Enfin, avec l'informaticien local et en prise en main à distance depuis Paris : sortie du poste du domaine, connexion au VPN, retour dans le domaine, <code>gpupdate /force</code> et changement du mot de passe dans l'annuaire. Les mots de passe ont été transmis par Bitwarden.</div></li><li class="step"><span class="mono n">5</span><div><b>Test avec l'utilisateur.</b> Ouverture de session et connexion au VPN.</div></li><li class="step"><span class="mono n">6</span><div><b>Clôture du ticket.</b> Cause du problème et solution consignées.</div></li><li class="step"><span class="mono n">7</span><div><b>Amélioration continue.</b> Reconnexion périodique obligatoire et procédure documentée pour les prochains incidents.</div></li></ol>
+
+      <h4>Ce que j'en retiens</h4>
+      <ul class="bul">
+        <li><strong>Un diagnostic structuré.</strong> Ne pas s'arrêter à la première piste, et vérifier dans l'ordre la version du client, le domaine puis les identifiants.</li>
+        <li><strong>La maîtrise des outils.</strong> Active Directory, prise en main à distance, client VPN, gestion locale de Windows et des stratégies de groupe.</li>
+        <li><strong>La documentation et les relais.</strong> Une solution écrite et reproductible, et une coordination avec l'informaticien présent sur place.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Bilan</h2>
+  <div class="body prose">
+    <p>Cette alternance m'a fait progresser sur l'administration des systèmes et des comptes, la gestion de parc, le support à distance, la priorisation des tickets et la rédaction de documentation.</p>
+    <p>Limite identifiée : mes accès à Entra ID étaient restreints. Prochaine étape : monter en compétences sur les GPO avancées et Intune.</p>
+  </div>
+</section>
+
+<section>
+  <h2>En parallèle</h2>
+  <div class="body prose"><p>Je travaille aussi comme agent de sécurité à côté de mes études.</p></div>
+</section>
+<footer class="mono"><span>Sidy Ndir · Paris · 2026</span><a href="contact.html">Me contacter</a></footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

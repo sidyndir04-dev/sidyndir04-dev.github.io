@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Projets d'infrastructure de Sidy Ndir, dont Althea Systems, une infrastructure hybride sur deux sites.">
+<title>Projets · Sidy Ndir</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="mono host" href="index.html">sidy.ndir · paris</a><nav aria-label="Pages"><a href="index.html">Accueil</a><a href="competences.html">Compétences</a><a href="experiences.html">Expériences</a><a href="projets.html" aria-current="page">Projets</a><a href="parcours.html">Parcours</a><a href="contact.html">Contact</a></nav></header>
+<div class="page-head"><h1>Projets</h1><p class="lede">Trois projets d'infrastructure. Le plus abouti est Althea Systems, le projet fil rouge de mon Bachelor, mené en équipe de quatre.</p></div>
+<section>
+  <h2>Projet fil rouge</h2>
+  <div class="body">
+    <article class="project-main">
+      <h3>Althea Systems</h3>
+      <p class="mono ctx">Bachelor CPI Systèmes, Réseaux et Cloud · SUP DE VINCI · 2025-2026</p>
+      <p class="desc">Modernisation de l'infrastructure d'une entreprise répartie entre Paris et Genève, qui traite des données de santé. Le projet la fait passer à une architecture hybride : l'annuaire Active Directory reste sur site, les identités, les postes de travail, les fichiers et la messagerie s'appuient sur Azure et Microsoft 365.</p>
+      <div class="facts">
+        <div><b>270</b><span>utilisateurs, dont 250 à Paris et 20 à Genève</span></div>
+        <div><b>4</b><span>personnes dans l'équipe projet</span></div>
+        <div><b>1 h</b><span>de reprise au maximum après incident (RTO)</span></div>
+        <div><b>30 min</b><span>de données perdues au maximum (RPO)</span></div>
+      </div>
+
+      <h4>Contraintes</h4>
+      <ul class="chips"><li>Hébergement de données de santé (HDS)</li><li>RGPD</li><li>Zero Trust</li><li>MFA pour tous</li><li>PRA / PCA</li></ul>
+
+      <h4>Mon rôle</h4>
+      <p style="max-width:65ch">L'équipe était organisée en quatre pôles : infrastructure cloud, réseaux et sécurité, identité et services, DevOps. J'étais référent identité et services, c'est-à-dire Active Directory, Entra ID, postes virtuels, service de fichiers et messagerie. J'ai rédigé le livrable technique de cette partie : 64 pages de manipulations documentées et testées.</p>
+
+      <h4>Architecture</h4>
+      
+<div class="topo2" role="img" aria-label="Schéma : le site de Paris héberge deux contrôleurs de domaine, synchronisés vers Azure et Microsoft 365 par Entra Connect. Le site de Genève, sans contrôleur local, est relié à Paris par un VPN site-à-site.">
+  <div class="node cloud az"><b>Azure et Microsoft 365</b><span>Entra ID · AVD · Azure Files · Exchange Online</span></div>
+  <div class="lv"><i></i><span>Entra Connect</span></div>
+  <div class="node paris"><b>Paris · 250 utilisateurs</b><span>2 contrôleurs de domaine</span></div>
+  <div class="lh"><span>VPN</span></div>
+  <div class="node gen"><b>Genève · 20 utilisateurs</b><span>pas de contrôleur local</span></div>
+</div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Déployé et testé</h2>
+  <div class="body">
+    <dl class="bricks"><div class="brick"><dt>Domaine</dt><dd><code>altheasystems.local</code> sous Windows Server 2022, avec deux contrôleurs de domaine à Paris. Réplication vérifiée avec <code>repadmin</code>.</dd></div><div class="brick"><dt>Site de Genève</dt><dd>Une unité d'organisation dédiée dans l'annuaire de Paris, sans contrôleur local. Les postes s'authentifient à travers le VPN site-à-site.</dd></div><div class="brick"><dt>Comptes</dt><dd>270 comptes créés par un script PowerShell à partir d'un fichier CSV (prénom, nom, groupe), rangés dans les OU Paris et Genève et affectés à leur groupe métier.</dd></div><div class="brick"><dt>Dossiers partagés</dt><dd>Un dossier par métier (IT, RH, Compta, Commercial). Chaque utilisateur ne voit que celui de son groupe, grâce à l'énumération basée sur l'accès.</dd></div><div class="brick"><dt>Stratégies de groupe</dt><dd>Fond d'écran d'entreprise, politique de mot de passe (14 caractères minimum, complexité, renouvellement tous les 90 jours) et raccourci du gestionnaire de mots de passe KeeWeb sur tous les bureaux.</dd></div><div class="brick"><dt>Synchronisation</dt><dd>Agent Entra Connect (Cloud Sync) avec un compte de service gMSA et synchronisation des hachages de mots de passe. Les 270 utilisateurs apparaissent dans Entra ID, état « Sain ».</dd></div><div class="brick"><dt>Entra ID</dt><dd>Unités administratives Paris et Genève. MFA activé et testé à la connexion.</dd></div></dl>
+    <div class="code" role="group" aria-label="Commandes utilisées">Import-Csv "C:\Temp\users.csv" | Format-Table
+Set-ExecutionPolicy RemoteSigned
+.\create-users.ps1
+repadmin /replsummary
+repadmin /syncall /AeD
+Set-SmbShare -Name "Partages" -FolderEnumerationMode AccessBased
+gpupdate /force</div>
+  </div>
+</section>
+
+<section>
+  <h2>Conçu et documenté</h2>
+  <div class="body"><dl class="bricks"><div class="brick"><dt>Postes virtuels</dt><dd>Azure Virtual Desktop : un pool d'hôtes mutualisé, deux hôtes de session Windows 11 Enterprise multi-session joints au domaine, une image de référence avec Microsoft 365 Apps, KeeWeb et Defender. Profils FSLogix stockés sur Azure Files.</dd></div><div class="brick"><dt>Service de fichiers</dt><dd>OneDrive pour les documents personnels, SharePoint Online pour le travail d'équipe, Azure Files pour les partages métier en SMB. Données classées en quatre niveaux, de public à secret.</dd></div><div class="brick"><dt>Messagerie</dt><dd>Exchange Online protégé par Defender for Office 365, avec SPF, DKIM et DMARC. Archivage sur 7 ans pour répondre à l'obligation HDS.</dd></div><div class="brick"><dt>Flux réseau</dt><dd>Matrice des ports ouverts entre les postes, les contrôleurs de domaine, le VPN Genève-Paris et les services Microsoft : Kerberos, DNS, LDAP et LDAPS, SMB, HTTPS.</dd></div><div class="brick"><dt>Recette</dt><dd>Plans de tests de bon fonctionnement (VABF) et de service régulier (VSR) : authentification, réplication, DNS, GPO, partages, synchronisation, MFA.</dd></div></dl></div>
+</section>
+
+<section>
+  <h2>PRA / PCA</h2>
+  <div class="body">
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Scénario</th><th>Réponse prévue</th><th>RTO</th><th>RPO</th></tr></thead>
+        <tbody>
+          <tr><td>Panne du contrôleur de domaine principal</td><td>Le second contrôleur prend le relais grâce à la réplication, les postes basculent par le DNS.</td><td class="num">&lt; 5 min</td><td class="num">0</td></tr>
+          <tr><td>Coupure du VPN entre Genève et Paris</td><td>Les sessions ouvertes restent actives et les services cloud restent joignables par Internet. Mode dégradé au-delà de 2 heures.</td><td class="num">&lt; 30 min</td><td class="num">0</td></tr>
+          <tr><td>Indisponibilité d'Entra ID</td><td>L'authentification Active Directory locale continue. Des comptes de secours sont activés pour les administrateurs.</td><td class="num">&lt; 1 h</td><td class="num">30 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:14px;max-width:65ch">Tests prévus : réplication de l'annuaire chaque trimestre, restauration complète chaque semestre, exercice de crise chaque année.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Anomalies corrigées</h2>
+  <div class="body fixes"><div class="fix"><h3>Un utilisateur du groupe IT voyait les dossiers de tous les métiers</h3><dl><dt>cause</dt><dd>Le groupe Domain Users héritait des permissions sur chaque sous-dossier.</dd><dt>correctif</dt><dd>Héritage désactivé, Domain Users retiré, puis énumération basée sur l'accès activée sur le partage.</dd></dl></div><div class="fix"><h3>Le script de création des comptes refusait de s'exécuter</h3><dl><dt>cause</dt><dd>La politique d'exécution PowerShell du serveur était en mode Restricted par défaut.</dd><dt>correctif</dt><dd>Passage en <code>RemoteSigned</code> depuis une session administrateur. Les 270 comptes ont été créés.</dd></dl></div><div class="fix"><h3>La GPO de fond d'écran ne s'appliquait pas tout de suite</h3><dl><dt>cause</dt><dd>Les stratégies de groupe se rafraîchissent par défaut toutes les 90 minutes.</dd><dt>correctif</dt><dd><code>gpupdate /force</code> sur le poste client.</dd></dl></div><div class="fix"><h3>L'agent Entra Connect était installé mais la synchronisation ne démarrait pas</h3><dl><dt>cause</dt><dd>Le compte de service gMSA n'avait pas les droits suffisants sur les OU ciblées.</dd><dt>correctif</dt><dd>Droits de lecture accordés sur les OU Paris et Genève. Synchronisation active, état « Sain ».</dd></dl></div></div>
+</section>
+
+<section>
+  <h2>Autres projets</h2>
+  <div class="body">
+    <div class="projects-more" style="margin-top:0">
+      <article>
+        <h3>Mise en place d'un serveur de mise à jour</h3>
+        <p>Un serveur qui centralise la distribution des mises à jour vers les postes du réseau, pour garder la main sur ce qui est installé et à quel moment.</p>
+        <ul class="chips"><li>Windows Server</li><li>Mises à jour</li></ul>
+      </article>
+      <article>
+        <h3>Restructuration du réseau d'une entreprise</h3>
+        <p>Refonte de l'organisation du réseau d'une entreprise : plan d'adressage, segmentation et équipements.</p>
+        <ul class="chips"><li>Adressage IPv4</li><li>VLAN</li><li>Routage</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+<footer class="mono"><span>Sidy Ndir · Paris · 2026</span><a href="contact.html">Me contacter</a></footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
